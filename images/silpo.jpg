@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="50" height="50">
+  <defs>
+    <!-- Tail Gradient: Faint, fading upwards -->
+    <linearGradient id="tailGradient" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#a0aec0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#a0aec0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Red Halo Gradient: Radial glow -->
+    <radialGradient id="haloGradient" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="50%" stop-color="#e53e3e" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#e53e3e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rock Body Gradient: Metallic/Stone look -->
+    <linearGradient id="rockGradient" x1="0.3" y1="0.3" x2="0.8" y2="0.8">
+      <stop offset="0%" stop-color="#718096"/>
+      <stop offset="100%" stop-color="#2d3748"/>
+    </linearGradient>
+
+    <!-- Heat/Friction Gradient: Bottom of the rock -->
+    <linearGradient id="heatGradient" x1="0.5" y1="0.5" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#e53e3e" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#f6ad55" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fc8181" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Crater Shadow -->
+    <radialGradient id="craterGradient" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="70%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#4a5568"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Faint Tail (Trailing upwards as it falls down) -->
+  <path d="M200 180 Q 256 20 312 180 L 256 220 Z" fill="url(#tailGradient)" filter="blur(4px)"/>
+
+  <!-- Red Halo -->
+  <circle cx="256" cy="280" r="140" fill="url(#haloGradient)"/>
+
+  <!-- Main Rock Shape (Irregular, rounded) -->
+  <path d="M160 200 
+           C 180 160, 330 160, 352 200 
+           C 380 240, 370 320, 340 350 
+           C 300 390, 212 390, 172 350 
+           C 140 320, 130 240, 160 200 Z" 
+        fill="url(#rockGradient)"/>
+
+  <!-- Surface Details: Craters/Collisions -->
+  <!-- Large Crater -->
+  <ellipse cx="220" cy="240" rx="25" ry="20" fill="url(#craterGradient)" transform="rotate(-20 220 240)"/>
+  <!-- Small Crater -->
+  <ellipse cx="300" cy="280" rx="15" ry="12" fill="url(#craterGradient)" transform="rotate(10 300 280)"/>
+  <!-- Tiny Impact -->
+  <circle cx="270" cy="210" r="8" fill="#1a202c" opacity="0.6"/>
+
+  <!-- Surface Cracks -->
+  <path d="M230 250 L 240 265 L 235 275" stroke="#1a202c" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M310 285 L 320 295" stroke="#1a202c" stroke-width="2" fill="none" opacity="0.5"/>
+
+  <!-- Friction/Heat Overlay (Bottom edge) -->
+  <path d="M172 350 
+           C 212 390, 300 390, 340 350 
+           C 320 330, 192 330, 172 350 Z" 
+        fill="url(#heatGradient)" filter="blur(2px)"/>
+        
+  <!-- Rim Highlight (Top Left for 3D effect) -->
+  <path d="M170 210 Q 256 170 340 210" stroke="#a0aec0" stroke-width="4" fill="none" opacity="0.4" stroke-linecap="round"/>
+
+</svg>
